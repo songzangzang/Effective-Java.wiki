@@ -1,4 +1,4 @@
-### Item8 - 避免使用finalizers和cleaners
+## Item8 - 避免使用finalizers和cleaners
 - <font color="red">Finalizers使用时结果是未知的，通常很危险，并且通常也必要使用的。</font>使用它们会引起不稳定的反应，性能低下，和出现携带性的问题（portability problems）。Finalizers有一些有效的用途，我们将在后面覆盖这部分内容，但是就规则而言，应该避免使用它们。从Java9开始，finalizers会被标记成弃用，但是它们仍然存在于Java libraries中。在Java9中使用cleaners替换finalizers。<font color="red">Cleaners 相比 finalizers没有那么危险，但仍然是不可预知的，缓慢，通常也没有必要去使用。</font>
 - C++程序员不会去想finalizers和或cleaners，Java的情况就像C++中的destructors。构造器的正常版本destructors的方法和对象资源是相关的。在Java中，垃圾回收器会对对象变得遥不可及的进行处理，对程序员来说不需要特别来指定。C++ 也同样使用destructors回收没有引用的对象。在Java的try-with-resources或者try-finally块就是为了处理这种情况(Item 9)。
 - finalizers和cleaners短处是运行没有保障（不能保证它们立即会执行）。它会在一个不确定的时间运行finalizer或cleaner。这个意思是，不要在任何时间finalizer和cleaner中做任何紧要的事这是很危险的。如果依赖于finalizer和cleaner来关闭文件是很危险的。因为开放文件是一种有限的资源。如果运行finalizer和cleaner处理很多文件，可能会产生一个问题就是无法打开文件。
