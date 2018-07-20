@@ -1,0 +1,11 @@
+### Item8 - 避免使用finalizers和cleaners
+- <font color="red">Finalizers使用时结果是未知的，通常很危险，并且通常也必要使用的。</font>使用它们会引起不稳定的反应，性能低下，和出现携带性的问题（portability problems）。Finalizers有一些有效的用途，我们将在后面覆盖这部分内容，但是就规则而言，应该避免使用它们。从Java9开始，finalizers会被标记成弃用，但是它们仍然存在于Java libraries中。在Java9中使用cleaners替换finalizers。<font color="red">Cleaners 相比 finalizers没有那么危险，但仍然是不可预知的，缓慢，通常也没有必要去使用。</font>
+- C++程序员不会去想finalizers和或cleaners，Java的情况就像C++中的destructors。构造器的正常版本destructors的方法和对象资源是相关的。在Java中，垃圾回收器会对对象变得遥不可及的进行处理，对程序员来说不需要特别来指定。C++ 也同样使用destructors回收没有引用的对象。在Java的try-with-resources或者try-finally块就是为了处理这种情况(Item 9)。
+- finalizers和cleaners短处是运行没有保障（不能保证它们立即会执行）。它会在一个不确定的时间运行finalizer或cleaner。这个意思是，不要在任何时间finalizer和cleaner中做任何紧要的事这是很危险的。如果依赖于finalizer和cleaner来关闭文件是很危险的。因为开放文件是一种有限的资源。如果运行finalizer和cleaner处理很多文件，可能会产生一个问题就是无法打开文件。
+- finalizers和cleaners是根据垃圾回收算法来执行的，有多种不同实现。根据算法的不同执行时间也是不同的，程序会在JVM上正确运行，可以测试出最符合你的参数配置。
+- finalization延迟并不是一个理论性的问题。提供finalizer的类可以任意延迟回收它需要回收的实例。长时间运行GUI应用，可能会神秘死于OutOfMemoryError。分析当时死亡的情况，有成千上万的对象存在于finalizer队列中等待回收在利用。不幸的是，运行finalizer的线程比其他线程优先级低，所以对象并没有真正的被终结。在语言规范中并没有具体说明由哪一个线程执行finalizers, 所以并没有很好的办法来解决相关的问题。cleaners就这点会好于finalizers因为使用者可以结束cleaners运行的线程，但是cleaners也是被垃圾回收算法所控制，所以不能保证及时被清理。
+- 它们的运行是没有确定性的，甚至有可能到程序终止时也没有运行过，<font color="red">你不能依赖它们来更改你的状态。</font>如果在其中使用关于数据的锁操作，可能会让你的程序戛然而止。
+- 不要被System.gc和System.runFinalization所引诱。它们可会让finalizers和cleaners的运行增大记录，但并不是一定被执行，并且Runtime.runFinalizersOnExit是有致命缺陷的并且已经被启用了十几年了。
+- 还有一个问题是如果在finalizers如果在运行时抛出一个异常那它是会被忽略的，并会产生一些不确定的情况，通常情况下，如果产生未捕获的异常线程会终止并会把堆栈信息打出，但是在finalizer中并不会重现这种情况甚至不会打印出异常，Cleaners不会出现这种问题因为它可以控制它的线程时候终结。
+- <font color="red">使用finalizers和cleaners有严重的性能损耗。</font>在我的机器上，使用AutoCloseable对象，相比其它两种时间上都有优势。
+- <font color="red">Finalizers存在一个严重的安全问题：它会打开你的类并对它多次进行终结。</font>
