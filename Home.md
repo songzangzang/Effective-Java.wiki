@@ -9,5 +9,5 @@
 - [Item5 - 推荐依赖注入管理资源](Item5)
 - [Item6 - 避免创建不需要创建的对象](Item6)
 - [Item7 - 消除废弃的对象引用](Item7)
-- Item8 - (暂无)
+- [Item8 - 避免使用finalizers和cleaners](Item8)
 - [Item9 - 推荐使用try-with-resource替代try-finally](Item9)
