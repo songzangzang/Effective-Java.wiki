@@ -1,4 +1,4 @@
-## Item9 - 推荐使用try-with-resource替代try-finally
+## Item9 推荐使用try-with-resource替代try-finally
 - Java类库中存在很多需要关闭的方法。比如InputStream, OutputStream 还有 java.sql.Connection。关闭资源常常被客户端所忽视，主要会性能产生损耗。不要依赖finalizers来做这个事，因为它是不可靠的(Item 8)。
 - 之前使用try-finally语句来对资源进行关闭，即使是产生异常或者返回。
 
