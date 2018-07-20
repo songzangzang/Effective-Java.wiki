@@ -3,7 +3,7 @@
 >* Effective Java 第三版里面包含大量Jdk8和Jdk9新增的内容，作者本身拥有丰富的经验，书中提供了日常编码的一些最佳实践，个人觉得代码在实现之余更应该考虑阅读简洁、清晰，保证日后的可维护性，在要求高性能的情况下有些优化条款使用者可以自行取舍。
 ### 2. 创建和销毁对象
 - [Item1 - 考虑使用静态工厂方法来替代构造方法]()
-- [Item2 - 考虑当构造方法过多(参数)时使用构造器](Item2.md)
+- [Item2 - 考虑当构造方法过多(参数)时使用构造器](Item2)
 - [Item3 - 对单例模式设置私有的构造器或使用枚举类型]()
 - [Item4 - 对不需要实例化的的情况使用私有构造器](https://github.com/songzangzang/Effective-Java/wiki/Item4--%E4%BD%BF%E7%94%A8%E7%A7%81%E6%9C%89%E6%9E%84%E9%80%A0%E5%BC%BA%E5%88%B6%E5%85%B6%E4%B8%8D%E8%83%BD%E5%AE%9E%E4%BE%8B%E5%8C%96)
 - [Item5 - 推荐依赖注入管理资源](https://github.com/songzangzang/Effective-Java/wiki/Item5---%E6%8E%A8%E8%8D%90%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5%E8%B5%84%E6%BA%90)
