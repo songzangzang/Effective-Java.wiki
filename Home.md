@@ -11,3 +11,4 @@
 - [Item7 - 消除废弃的对象引用](Item7)
 - [Item8 - 避免使用finalizers和cleaners](Item8)
 - [Item9 - 推荐使用try-with-resource替代try-finally](Item9)
+### 3. 全部对象拥有的通用方法
