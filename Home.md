@@ -16,3 +16,5 @@
 >*  虽然Object是一个具体的类，它的设计是有拓展性的。它拥有所有对象都拥有的基本方法(equals, hashCode, toString, clone, finalize)。这些方法可以按照具体实现类进行重写。
 >* 这章主要说明如何重写Object类中的方法。finalize在Item8中已经讨论过了所以就不涵盖这部分内容，Comparable.compareTo也会进行说明，因为它和上面所说的内容很相似。
 - [Item10 - 重写equals方法时要服从基本原则](Item10)
+- [Item10 - 当你重写equals方法时总是要重写hashCode](Item11)
+
