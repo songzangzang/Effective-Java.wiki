@@ -1,4 +1,4 @@
-## Item12 通常都需要重写toString
+## Item12 大多数情况需要对toString方法进行重写
 - 虽然Object已经提供了toString方法，但通常返回的东西并不是你想看到的。它有类型跟上@在跟上16进制的hash code组成的。就像这样：PhoneNumber@163b91。生成的信息读取相对过于简洁。所以最好的办法就是重写它。
 - 虽然它并不需要像遵守equals和hashCode规则一样的遵守规则（Item10、Item11），<font color="red">提供一个好的toString方法不管读取更符合自己的意愿，调试也更加方便。</font> 当使用print或是println方法打印对象时会自动调用对象的toString方法，或是断言或是debug都会起到相同的效果，如果你复写的有问题可能看到的结果就不尽人意。
 - 如果你给PhoneNumber提供一个好的toString方法, 输出方便找出问题的信息, 使用可以就像下面的方式进行使用
