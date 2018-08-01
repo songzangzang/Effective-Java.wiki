@@ -17,4 +17,6 @@
 >* 这章主要说明如何重写Object类中的方法。finalize在Item8中已经讨论过了所以就不涵盖这部分内容，Comparable.compareTo也会进行说明，因为它和上面所说的内容很相似。
 - [Item10 - 重写equals方法时要服从基本原则](Item10)
 - [Item11 - 当你重写equals方法时总是要重写hashCode](Item11)
+- [Item12 - 大多数情况需要对toString方法进行重写](Item12)
+
 
