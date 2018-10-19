@@ -12,7 +12,7 @@ public boolean remove(Object o)
 
 	在集合中删除指定的实例，如果在它能匹配的情况下。删除时使用的是 Object.equals(o, e), 如果这个集合中有一个或是多个的情况下，会返回 true。
 
-	**实施的必备条件：**这个实现的迭代器必须是指定的元素。如果它被找到，那么就会使用迭代器中的 remove 方法进行删除。注意这里实现会抛出 UnsupportedOperationException 如果迭代器返回的迭代方法没有 remove 方法或是集合中包含的不是指定对象都会抛出。
+	实施的必备条件：这个实现的迭代器必须是指定的元素。如果它被找到，那么就会使用迭代器中的 remove 方法进行删除。注意这里实现会抛出 UnsupportedOperationException 如果迭代器返回的迭代方法没有 remove 方法或是集合中包含的不是指定对象都会抛出。
 ```
 
 -  这个文档不用怀疑迭代器方法的行为会影响 remove 方法。它同样描述了调动的 remove 的具体流程。它是和 Item18 之间不同的，程序开发人员重写 HashSet 时只是简单进行了实现，并没有说明重写 add 方法会对 addAll 方法造成影响。
@@ -30,7 +30,7 @@ protected void removeRange(int fromIndex, int toIndex)
 
 	这个方法调用 clear 的是清除操作。重写方法会改善原有的操作性能。
 
-	**实施必要条件：** 实现获取一个迭代器在 fromIndex 之前的列表并调用 ListInterator.next 转发到 ListIterator.remove, 直到区间内的元素都被删除。**注意：如果 ListIterator.remove 需要先行时间，这里需要二次方的时间**
+	实施必要条件： 实现获取一个迭代器在 fromIndex 之前的列表并调用 ListInterator.next 转发到 ListIterator.remove, 直到区间内的元素都被删除。**注意：如果 ListIterator.remove 需要先行时间，这里需要二次方的时间**
 
 	参数：
 		fromIndex 将之前的元素删除
